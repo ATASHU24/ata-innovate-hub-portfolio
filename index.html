@@ -1,0 +1,1028 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<meta name="description" content="ATA INNOVATE HUB — AI-Powered Visuals & Creative Content for Modern Brands. Create. Transform. Achieve." />
+<link rel="icon" href="data:," />
+<title>ATA INNOVATE HUB — Create. Transform. Achieve.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Cormorant+Garamond:ital,wght@1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a0908; --bg2:#100e0b; --panel:#161310; --panel2:#1c1813;
+    --ink:#f4ecdc; --muted:#b3a892; --faint:#857c68;
+    --gold:#d9a84e; --gold2:#efc987; --gold-deep:#9a6f27;
+    --line:rgba(217,168,78,.22); --line-soft:rgba(244,236,220,.1);
+    --radius:18px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;overflow-x:clip;scroll-padding-top:86px}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Manrope",system-ui,-apple-system,sans-serif;
+    line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  img{max-width:100%;display:block}
+  a{color:inherit}
+  button{font:inherit;cursor:pointer}
+  button,[role="button"],select,summary,input,textarea{min-height:40px}
+  ::selection{background:var(--gold);color:#171106}
+  a:focus-visible,button:focus-visible,select:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
+  .wrap{width:calc(100% - 40px);max-width:1240px;margin-inline:auto}
+  @media(min-width:760px){.wrap{width:calc(100% - 72px)}}
+  h1,h2,h3{font-family:"Marcellus",serif;font-weight:400;line-height:1.08;margin:0;letter-spacing:.01em}
+  .serif-i{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:600;color:var(--gold2)}
+  .eyebrow{font-size:.72rem;font-weight:800;letter-spacing:.32em;text-transform:uppercase;color:var(--gold)}
+  .btn{
+    display:inline-flex;align-items:center;gap:.6rem;min-height:48px;padding:.8rem 1.5rem;
+    border-radius:999px;border:1px solid var(--gold);background:var(--gold);color:#1a1206;
+    font-weight:800;font-size:.92rem;text-decoration:none;transition:background .25s,color .25s,transform .25s;
+  }
+  .btn:hover{background:var(--gold2)}
+  .btn.ghost{background:rgba(10,9,8,.35);color:var(--ink);border-color:rgba(244,236,220,.45);backdrop-filter:blur(6px)}
+  .btn.ghost:hover{border-color:var(--gold);color:var(--gold2);background:rgba(10,9,8,.55)}
+
+  /* ---------- Nav ---------- */
+  header{
+    position:fixed;top:0;left:0;right:0;width:100%;max-width:100vw;z-index:60;
+    background:linear-gradient(to bottom,rgba(10,9,8,.88),rgba(10,9,8,.55) 70%,transparent);
+    backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  }
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.85rem 0}
+  .brand{display:flex;align-items:center;gap:.75rem;text-decoration:none;min-height:44px}
+  .brand-mark{
+    width:42px;height:42px;flex:none;display:grid;place-items:center;border:1px solid var(--gold);
+    font-family:"Marcellus",serif;font-size:1.05rem;color:var(--gold2);letter-spacing:.06em;
+    background:rgba(217,168,78,.08);
+  }
+  .brand-name{line-height:1.15}
+  .brand-name b{display:block;font-family:"Marcellus",serif;font-weight:400;font-size:1.02rem;letter-spacing:.14em}
+  .brand-name span{display:block;font-size:.62rem;font-weight:800;letter-spacing:.42em;color:var(--gold);text-transform:uppercase}
+  .nav-links{display:none;gap:2rem;align-items:center}
+  .nav-links a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-size:.9rem;font-weight:600;color:var(--muted);padding:.6rem 0}
+  header.menu-open{background:rgba(10,9,8,.96)}
+  .nav-links a:hover{color:var(--gold2)}
+  .nav-cta{display:none}
+  .menu-btn{
+    flex:none;width:44px;height:44px;border:1px solid var(--line);background:rgba(22,19,16,.7);color:var(--ink);
+    display:grid;place-items:center;border-radius:10px;font-size:1.15rem;
+  }
+  .mobile-menu{display:none;padding:.5rem 0 1.2rem}
+  .mobile-menu.open{display:block}
+  .mobile-menu a{display:block;padding:.85rem .2rem;text-decoration:none;font-weight:700;border-top:1px solid var(--line-soft)}
+  @media(min-width:900px){
+    .nav-links{display:flex}.nav-cta{display:inline-flex}.menu-btn{display:none}.mobile-menu{display:none!important}
+  }
+
+  /* ---------- Hero ---------- */
+  .hero{position:relative;min-height:96svh;display:flex;align-items:flex-end;overflow:hidden}
+  .hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 42%}
+  .hero::after{
+    content:"";position:absolute;inset:0;
+    background:
+      linear-gradient(to top,var(--bg) 2%,rgba(10,9,8,.55) 34%,rgba(10,9,8,.12) 62%,rgba(10,9,8,.45)),
+      linear-gradient(to right,rgba(10,9,8,.78),rgba(10,9,8,.25) 55%,transparent 80%);
+  }
+  .hero-inner{position:relative;z-index:2;padding:9rem 0 3.2rem}
+  .hero .positioning{
+    display:inline-flex;align-items:center;gap:.7rem;font-size:.78rem;font-weight:800;
+    letter-spacing:.26em;text-transform:uppercase;color:var(--gold2);
+  }
+  .hero .positioning::before{content:"";width:38px;height:1px;background:var(--gold)}
+  .hero h1{font-size:clamp(3.1rem,10.5vw,7.6rem);margin:.9rem 0 1.1rem;text-transform:uppercase}
+  .hero h1 .line{display:block}
+  .hero h1 .serif-i{text-transform:none;font-size:1.04em}
+  .hero p.lede{max-width:34rem;font-size:clamp(1rem,2.4vw,1.18rem);color:#e6dcc6;margin:0 0 2rem}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:.8rem}
+  .hero-meta{
+    display:flex;flex-wrap:wrap;gap:.6rem 2.2rem;margin-top:2.6rem;padding-top:1.3rem;
+    border-top:1px solid rgba(244,236,220,.18);font-size:.85rem;color:var(--muted);font-weight:600;
+  }
+  .hero-meta b{color:var(--ink);font-weight:800}
+
+  /* ---------- Marquee ---------- */
+  .marquee{border-block:1px solid var(--line-soft);background:var(--bg2);overflow:hidden;padding:.95rem 0}
+  .marquee-track{display:flex;width:max-content;animation:scroll 30s linear infinite}
+  .marquee span{font-family:"Marcellus",serif;letter-spacing:.22em;text-transform:uppercase;font-size:.85rem;color:var(--muted);white-space:nowrap;padding-right:3rem}
+  .marquee span i{color:var(--gold);font-style:normal;margin-right:3rem}
+  @keyframes scroll{to{transform:translateX(-50%)}}
+  @media(prefers-reduced-motion:reduce){.marquee-track{animation:none}html{scroll-behavior:auto}}
+
+  /* ---------- Sections ---------- */
+  section{padding:5.2rem 0}
+  .sec-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:1.2rem;margin-bottom:2.4rem}
+  .sec-head h2{font-size:clamp(2.1rem,5.4vw,3.6rem);margin-top:.6rem}
+  .sec-head p{max-width:30rem;color:var(--muted);margin:0}
+  .placeholder-note{
+    display:inline-flex;gap:.5rem;align-items:center;font-size:.8rem;font-weight:700;color:var(--gold2);
+    border:1px dashed rgba(217,168,78,.55);border-radius:999px;padding:.45rem .95rem;background:rgba(217,168,78,.07);
+  }
+
+  /* ---------- Showreel / player ---------- */
+  .reel{padding-top:3.4rem}
+  .player{
+    position:relative;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);
+    aspect-ratio:16/9;background:#000;box-shadow:0 40px 90px rgba(0,0,0,.55);
+  }
+  .player img{width:100%;height:100%;object-fit:cover}
+  .player::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(5,4,3,.82),transparent 55%)}
+  .player-ui{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;justify-content:space-between;padding:1.1rem}
+  @media(min-width:760px){.player-ui{padding:1.8rem}}
+  .player-top{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem}
+  .tag{
+    font-size:.68rem;font-weight:800;letter-spacing:.24em;text-transform:uppercase;
+    padding:.45rem .8rem;border-radius:999px;background:rgba(10,9,8,.62);border:1px solid var(--line);color:var(--gold2);
+    backdrop-filter:blur(6px);
+  }
+  .play-btn{
+    flex:none;align-self:center;width:84px;height:84px;border-radius:50%;border:1px solid rgba(239,201,135,.8);
+    background:rgba(10,9,8,.45);backdrop-filter:blur(8px);display:grid;place-items:center;transition:transform .25s,background .25s;
+  }
+  .play-btn:hover{transform:scale(1.06);background:rgba(217,168,78,.28)}
+  .play-btn svg{width:28px;height:28px;fill:var(--gold2);margin-left:4px}
+  .player-bottom{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:.8rem}
+  .player-bottom h3{font-size:clamp(1.4rem,3.6vw,2.2rem)}
+  .player-bottom p{margin:.25rem 0 0;color:#d8cdb2;font-size:.92rem;max-width:36rem}
+  .duration{font-weight:800;color:var(--gold2);font-size:.9rem;white-space:nowrap}
+
+  /* ---------- Gallery ---------- */
+  .filters{display:flex;flex-wrap:wrap;gap:.55rem;margin-bottom:1.8rem}
+  .filter{
+    min-height:44px;padding:.6rem 1.15rem;border-radius:999px;border:1px solid var(--line-soft);
+    background:transparent;color:var(--muted);font-weight:700;font-size:.88rem;transition:all .2s;
+  }
+  .filter:hover{color:var(--ink);border-color:var(--line)}
+  .filter[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#1a1206}
+  .grid{display:grid;grid-template-columns:minmax(0,1fr);gap:1.4rem}
+  @media(min-width:700px){.grid{grid-template-columns:1fr 1fr}}
+  @media(min-width:1024px){.grid{grid-template-columns:1fr 1fr 1fr}.grid .card:first-child{grid-column:span 2}}
+  .card{
+    text-align:left;padding:0;border:1px solid var(--line-soft);border-radius:var(--radius);
+    background:var(--panel);color:var(--ink);overflow:hidden;width:100%;
+    transition:border-color .25s,transform .25s;
+  }
+  .card:hover{border-color:var(--line);transform:translateY(-3px)}
+  .card-media{position:relative;aspect-ratio:16/10;overflow:hidden;background:#000}
+  .card:first-child .card-media{aspect-ratio:16/8.2}
+  @media(max-width:1023px){.card:first-child .card-media{aspect-ratio:16/10}}
+  .card-media img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+  .card:hover .card-media img{transform:scale(1.045)}
+  .card-media::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(5,4,3,.55),transparent 55%)}
+  .card-media .tag{position:absolute;top:.9rem;left:.9rem;z-index:2}
+  .card-play{
+    position:absolute;right:.9rem;bottom:.9rem;z-index:2;width:46px;height:46px;border-radius:50%;
+    border:1px solid rgba(239,201,135,.75);background:rgba(10,9,8,.5);display:grid;place-items:center;backdrop-filter:blur(6px);
+  }
+  .card-play svg{width:15px;height:15px;fill:var(--gold2);margin-left:2px}
+  .card-body{padding:1.15rem 1.25rem 1.35rem}
+  .card-body h3{font-size:1.28rem;margin-bottom:.35rem}
+  .card-body p{margin:0;color:var(--muted);font-size:.92rem}
+  .card-meta{display:flex;justify-content:space-between;gap:1rem;margin-top:.9rem;font-size:.78rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
+  .card-meta .gold{color:var(--gold)}
+  .empty{color:var(--muted);padding:2rem 0}
+
+  /* ---------- Services ---------- */
+  .services{background:var(--bg2);border-block:1px solid var(--line-soft)}
+  .service{
+    display:grid;grid-template-columns:minmax(0,1fr);gap:1.4rem;padding:2.2rem 0;border-top:1px solid var(--line-soft);align-items:center;
+  }
+  .service:first-of-type{border-top:none;padding-top:.4rem}
+  @media(min-width:900px){
+    .service{grid-template-columns:64px 1.05fr .95fr;gap:2.4rem}
+    .service.flip .service-media{order:3}.service.flip .service-copy{order:2}
+  }
+  .service-num{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:2rem;color:var(--gold)}
+  .service h3{font-size:clamp(1.7rem,4vw,2.5rem);margin-bottom:.7rem}
+  .service p{color:var(--muted);margin:0 0 1.1rem;max-width:32rem}
+  .deliverables{display:flex;flex-wrap:wrap;gap:.5rem;list-style:none;padding:0;margin:0}
+  .deliverables li{
+    font-size:.8rem;font-weight:700;color:#e2d5b8;border:1px solid var(--line-soft);
+    padding:.42rem .85rem;border-radius:999px;background:rgba(244,236,220,.03);
+  }
+  .service-media{border-radius:var(--radius);overflow:hidden;border:1px solid var(--line-soft);aspect-ratio:16/10}
+  .service-media img{width:100%;height:100%;object-fit:cover}
+
+  /* ---------- About / process ---------- */
+  .about-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:2.4rem}
+  @media(min-width:900px){.about-grid{grid-template-columns:1.1fr .9fr;gap:4rem}}
+  .about-grid .big{font-family:"Marcellus",serif;font-size:clamp(1.6rem,3.8vw,2.4rem);line-height:1.35;margin:.7rem 0 1.2rem}
+  .about-grid p{color:var(--muted);max-width:36rem}
+  .steps{display:grid;gap:0}
+  .step{display:grid;grid-template-columns:56px 1fr;gap:1.1rem;padding:1.4rem 0;border-top:1px solid var(--line-soft)}
+  .step:last-child{border-bottom:1px solid var(--line-soft)}
+  .step b{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:1.7rem;color:var(--gold);font-weight:600}
+  .step h3{font-size:1.3rem;margin-bottom:.3rem}
+  .step p{margin:0;color:var(--muted);font-size:.94rem}
+
+  /* ---------- Guide ---------- */
+  .guide{background:linear-gradient(180deg,var(--bg2),var(--bg));border-block:1px solid var(--line-soft)}
+  .guide-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:1.4rem}
+  @media(min-width:900px){.guide-grid{grid-template-columns:1fr 1fr}}
+  .guide-card{background:var(--panel);border:1px solid var(--line-soft);border-radius:var(--radius);padding:1.7rem}
+  .guide-card h3{font-size:1.45rem;margin-bottom:1rem}
+  .guide-card ol,.guide-card ul{margin:0;padding-left:1.25rem;color:var(--muted);display:grid;gap:.7rem;font-size:.95rem}
+  .guide-card ol b,.guide-card ul b{color:var(--ink)}
+  .guide-card p{color:var(--muted);font-size:.95rem}
+  .guide-card code{color:var(--gold2);background:rgba(217,168,78,.1);padding:.1rem .4rem;border-radius:6px;font-size:.85em;overflow-wrap:anywhere}
+  pre{
+    margin:0 0 1.1rem;background:#0c0a08;border:1px solid var(--line-soft);border-radius:12px;
+    padding:1.1rem;overflow-x:hidden;font-size:.8rem;line-height:1.65;color:#e8dcbf;
+    font-family:ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere;
+  }
+  .copy-btn{
+    min-height:44px;padding:.65rem 1.2rem;border-radius:999px;border:1px solid var(--gold);
+    background:transparent;color:var(--gold2);font-weight:800;font-size:.88rem;
+  }
+  .copy-btn:hover{background:rgba(217,168,78,.14)}
+  .guide-note{margin-top:1.4rem;color:var(--muted);font-size:.94rem;max-width:52rem}
+  .guide-note b{color:var(--ink)}
+
+  /* ---------- Contact ---------- */
+  .contact-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:2.6rem}
+  @media(min-width:900px){.contact-grid{grid-template-columns:1fr 1fr;gap:4.5rem}}
+  .contact-grid h2{font-size:clamp(2.4rem,6vw,4rem);margin:.6rem 0 1rem}
+  .contact-grid .intro{color:var(--muted);max-width:28rem}
+  .contact-list{list-style:none;padding:0;margin:2rem 0 0;display:grid}
+  .contact-list li{
+    display:flex;flex-wrap:wrap;justify-content:space-between;gap:.4rem 1.4rem;
+    padding:1rem 0;border-top:1px solid var(--line-soft);font-size:.95rem;
+  }
+  .contact-list li:last-child{border-bottom:1px solid var(--line-soft)}
+  .contact-list .k{font-size:.72rem;font-weight:800;letter-spacing:.26em;text-transform:uppercase;color:var(--faint);padding-top:.25rem}
+  .contact-list .v{font-weight:700;color:var(--gold2)}
+  .socials{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:1.6rem}
+  .socials a,.socials span{
+    display:inline-flex;align-items:center;min-height:44px;padding:.6rem 1.1rem;border-radius:999px;
+    border:1px solid var(--line-soft);text-decoration:none;font-weight:700;font-size:.88rem;color:var(--muted);
+  }
+  .socials a:hover{border-color:var(--gold);color:var(--gold2)}
+  form{display:grid;grid-template-columns:minmax(0,1fr);gap:1rem;background:var(--panel);border:1px solid var(--line-soft);border-radius:var(--radius);padding:1.7rem}
+  form h3{font-size:1.45rem}
+  label{display:grid;grid-template-columns:minmax(0,1fr);gap:.45rem;min-width:0;font-size:.82rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  input,select,textarea{
+    width:100%;min-width:0;max-width:100%;background:#0e0c0a;border:1px solid var(--line-soft);border-radius:12px;color:var(--ink);
+    padding:.85rem 1rem;font:inherit;font-size:1rem;text-transform:none;letter-spacing:normal;font-weight:500;
+  }
+  textarea{min-height:120px;resize:vertical}
+  input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px;border-color:transparent}
+  .form-note{margin:0;font-size:.85rem;color:var(--faint)}
+  .form-actions{display:flex;flex-wrap:wrap;gap:.7rem}
+
+  footer{border-top:1px solid var(--line-soft);padding:2.4rem 0 3rem;background:var(--bg2)}
+  .foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1.2rem;align-items:center;color:var(--muted);font-size:.9rem}
+  .foot .tagline{font-family:"Marcellus",serif;letter-spacing:.2em;text-transform:uppercase;color:var(--ink)}
+  .foot a{display:inline-flex;align-items:center;min-height:44px;color:var(--muted);text-decoration:none;padding:.6rem 0}
+  .foot a:hover{color:var(--gold2)}
+
+  /* ---------- Modal ---------- */
+  .modal{
+    position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;
+    padding:1rem;background:rgba(4,3,2,.86);backdrop-filter:blur(8px);
+  }
+  .modal.open{display:flex}
+  .modal-box{
+    width:min(960px,100%);max-height:92svh;overflow:auto;background:var(--panel);
+    border:1px solid var(--line);border-radius:var(--radius);
+  }
+  .modal-media{position:relative;aspect-ratio:16/9;background:#000}
+  .modal-media img,.modal-media video,.modal-media iframe{width:100%;height:100%;object-fit:cover;border:0;display:block}
+  .modal-slate{
+    position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:1.5rem;
+    background:linear-gradient(to top,rgba(5,4,3,.85),rgba(5,4,3,.25));
+  }
+  .modal-slate .inner{max-width:30rem}
+  .modal-slate h3{font-size:1.7rem;margin-bottom:.5rem}
+  .modal-slate p{color:#ddd0b2;margin:0;font-size:.94rem}
+  .modal-body{padding:1.5rem 1.7rem 1.9rem}
+  .modal-body h3{font-size:1.8rem;margin:.5rem 0 .6rem}
+  .modal-body p{color:var(--muted);margin:0;max-width:44rem}
+  .modal-close{
+    position:absolute;top:.9rem;right:.9rem;z-index:3;width:44px;height:44px;border-radius:50%;
+    border:1px solid var(--line);background:rgba(10,9,8,.7);color:var(--ink);font-size:1.1rem;
+  }
+  .form-status{margin:0;font-size:.9rem;font-weight:700;color:var(--gold2)}
+  .form-status:empty{display:none}
+  select{text-overflow:ellipsis;padding-right:2.4rem}
+  .contact-list .v{overflow-wrap:anywhere;text-align:right}
+  @media(max-width:640px){
+    .hero .positioning{letter-spacing:.18em;font-size:.72rem}
+    .brand-name span{letter-spacing:.3em}
+    .player{aspect-ratio:16/11}
+    .play-btn{width:66px;height:66px}
+    .player-bottom p{display:none}
+    .player-bottom h3{font-size:1.3rem}
+    .guide-card,form{padding:1.25rem}
+    .modal{padding:.6rem}
+    .modal-body{padding:1.2rem 1.15rem 1.5rem}
+    .modal-media.is-placeholder{aspect-ratio:auto;min-height:240px}
+    .modal-media.is-placeholder img{position:absolute;inset:0}
+    .modal-slate{padding:1.1rem}
+    .modal-slate h3{font-size:1.4rem}
+    .contact-list .v{text-align:left}
+  }
+  @media(max-width:400px){
+    .wrap{width:calc(100% - 32px)}
+    .hero-inner{padding-top:8rem}
+    .hero h1{font-size:clamp(2.65rem,13.2vw,3.1rem)}
+    .hero .positioning{letter-spacing:.14em}
+    .hero .positioning::before{width:24px;flex:none}
+    .btn{padding:.8rem 1.15rem}
+    .brand{gap:.55rem}
+    .brand-name b{font-size:.95rem}
+    .brand-name span{letter-spacing:.24em}
+    .player-ui{padding:.85rem}
+    .tag{letter-spacing:.15em;font-size:.62rem;padding:.4rem .65rem}
+    .guide-card,form{padding:1.1rem}
+    .sec-head h2{font-size:2rem}
+    .contact-grid h2{font-size:2.25rem}
+    .filter{padding:.6rem .95rem}
+    .step{grid-template-columns:42px 1fr;gap:.8rem}
+  }
+  .reveal{opacity:1;transform:none}
+  .reveal.in{opacity:1;transform:none}
+  @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="ATA INNOVATE HUB — home">
+      <span class="brand-mark" aria-hidden="true">A</span>
+      <span class="brand-name"><b>ATA</b><span>Innovate Hub</span></span>
+    </a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="#work">Work</a>
+      <a href="#services">Services</a>
+      <a href="#about">About</a>
+      <a href="#guide">Owner guide</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="btn nav-cta" href="#contact" style="min-height:44px;padding:.6rem 1.3rem">Start a project</a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mobileMenu" aria-label="Open menu">☰</button>
+  </div>
+  <nav class="wrap mobile-menu" id="mobileMenu" aria-label="Mobile">
+    <a href="#work">Work</a>
+    <a href="#services">Services</a>
+    <a href="#about">About</a>
+    <a href="#guide">Owner guide</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <div class="hero">
+    <img class="hero-img" src="assets/images/hero-studio.webp" alt="Cinematic film studio with a cinema camera and golden light beams" />
+    <div class="wrap hero-inner">
+      <span class="positioning">AI-Powered Visuals &amp; Creative Content for Modern Brands</span>
+      <h1>
+        <span class="line">Create.</span>
+        <span class="line serif-i">Transform.</span>
+        <span class="line">Achieve.</span>
+      </h1>
+      <p class="lede">ATA INNOVATE HUB helps businesses, brands and individuals bring their ideas to life through creative, AI-powered solutions — film, imagery and sound with a cinematic finish.</p>
+      <div class="hero-actions">
+        <a class="btn" href="#showreel">▶&nbsp; Watch the showreel</a>
+        <a class="btn ghost" href="#work">Explore the work</a>
+      </div>
+      <div class="hero-meta">
+        <span><b>Video</b> · Commercials &amp; storytelling</span>
+        <span><b>Image</b> · Branding &amp; social visuals</span>
+        <span><b>Audio</b> · Voiceovers &amp; production</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track" id="marqueeTrack"></div>
+  </div>
+
+  <!-- SHOWREEL -->
+  <section class="reel" id="showreel">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <span class="eyebrow">Featured film</span>
+          <h2>The showreel</h2>
+        </div>
+        <span class="placeholder-note">Placeholder — your showreel goes here</span>
+      </div>
+      <div class="player" id="reelPlayer"></div>
+    </div>
+  </section>
+
+  <!-- WORK / VIDEO GALLERY -->
+  <section id="work" style="padding-top:1.5rem">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <span class="eyebrow">Video portfolio</span>
+          <h2>Selected <span class="serif-i">work</span></h2>
+        </div>
+        <p>Browse by category. Every tile below is a placeholder with its own title and description, ready to be swapped for a real project — see the owner guide further down.</p>
+      </div>
+      <div class="filters" id="filters" role="group" aria-label="Filter projects by category"></div>
+      <div class="grid" id="gallery"></div>
+      <p class="empty" id="galleryEmpty" hidden>No projects in this category yet.</p>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="services" id="services">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <span class="eyebrow">What we do</span>
+          <h2>Services</h2>
+        </div>
+        <p>Three crafts, one studio — so your film, imagery and sound all speak in the same voice.</p>
+      </div>
+
+      <article class="service reveal">
+        <span class="service-num">01</span>
+        <div class="service-copy">
+          <h3>AI Video Production, Commercials &amp; Visual Storytelling</h3>
+          <p>AI-powered films made to hold attention: product commercials, brand films and story-led pieces with a premium, cinematic look — from first concept to final cut.</p>
+          <ul class="deliverables">
+            <li>Commercials</li><li>Brand films</li><li>Product films</li><li>Visual storytelling</li><li>Social video</li>
+          </ul>
+        </div>
+        <div class="service-media"><img src="assets/images/hero-studio.webp" alt="Cinema camera on a film set lit by golden studio lights" loading="lazy"></div>
+      </article>
+
+      <article class="service flip reveal">
+        <span class="service-num">02</span>
+        <div class="service-copy">
+          <h3>AI Image Creation, Branding &amp; Social Media Visuals</h3>
+          <p>Striking AI-generated imagery shaped around your brand — campaign visuals, product imagery and scroll-stopping social content with a consistent identity.</p>
+          <ul class="deliverables">
+            <li>Campaign imagery</li><li>Product visuals</li><li>Brand identity visuals</li><li>Social media content</li>
+          </ul>
+        </div>
+        <div class="service-media"><img src="assets/images/placeholder-commercial.webp" alt="Luxury product bottle photographed in golden light on dark stone" loading="lazy"></div>
+      </article>
+
+      <article class="service reveal">
+        <span class="service-num">03</span>
+        <div class="service-copy">
+          <h3>AI-Powered Voiceovers &amp; Audio Production</h3>
+          <p>Voice and sound that complete the picture: AI-powered voiceovers and audio production for commercials, explainers, social content and brand films.</p>
+          <ul class="deliverables">
+            <li>Voiceovers</li><li>Commercial audio</li><li>Explainer narration</li><li>Sound design</li>
+          </ul>
+        </div>
+        <div class="service-media"><img src="assets/images/placeholder-audio.webp" alt="Studio microphone with a glowing golden sound waveform" loading="lazy"></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="wrap about-grid">
+      <div>
+        <span class="eyebrow">About the studio</span>
+        <p class="big">ATA INNOVATE HUB helps businesses, brands and individuals bring their ideas to life through creative, AI-powered solutions.</p>
+        <p>Whether it is a commercial that needs to stop the scroll, imagery that gives a brand its face, or a voice that carries the story — the work starts with your idea and ends with something people remember.</p>
+        <p style="margin-top:1.6rem"><a class="btn ghost" href="#contact">Tell us your idea</a></p>
+      </div>
+      <div class="steps reveal" aria-label="How we work">
+        <div class="step"><b>i.</b><div><h3>Create</h3><p>We shape the idea — concept, look and story — around your brand and the audience you want to reach.</p></div></div>
+        <div class="step"><b>ii.</b><div><h3>Transform</h3><p>AI-powered production turns the concept into film, imagery and sound, refined until it feels cinematic.</p></div></div>
+        <div class="step"><b>iii.</b><div><h3>Achieve</h3><p>You receive finished, ready-to-publish content made to move your brand forward.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- OWNER GUIDE -->
+  <section class="guide" id="guide">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <span class="eyebrow">For Mona · Owner guide</span>
+          <h2>Running your <span class="serif-i">website</span></h2>
+        </div>
+        <p>No rebuilding or redesigning needed. Videos, contact details and social links live in one clearly marked area of <b style="color:var(--ink)">index.html</b> — search the file for <b style="color:var(--ink)">EDIT HERE</b> to jump straight to it. Deploying to Netlify and reading enquiries are covered below too.</p>
+      </div>
+
+      <div class="guide-grid">
+        <div class="guide-card reveal">
+          <h3>Replace a placeholder video</h3>
+          <ol>
+            <li>Open <code>index.html</code>, search for <b>EDIT HERE</b>, and find the <code>PROJECTS</code> list below it.</li>
+            <li>Pick a placeholder entry and change its <b>title</b>, <b>category</b> and <b>description</b> to your project's. Keep the quotation marks, and avoid double quotes inside your text.</li>
+            <li>Set <b>video</b> to either a file path such as <code>assets/videos/my-film.mp4</code> (create the <code>assets/videos</code> folder if it is not there yet, then drop the MP4 in — no spaces in the file name), or paste a YouTube link (watch, Shorts, live or youtu.be) or a Vimeo link, including private/unlisted Vimeo links with their hash.</li>
+            <li>Optionally set <b>thumbnail</b> to your own image in <code>assets/</code>, and <b>duration</b> to the running time.</li>
+            <li>Save. The gallery, filters and player update themselves. Once the site is live, re-upload the changed files to Netlify so visitors see the update.</li>
+          </ol>
+        </div>
+
+        <div class="guide-card">
+          <h3>Add a brand-new project</h3>
+          <p style="color:var(--muted);margin:0 0 1rem;font-size:.95rem">Copy this template, paste it into the <code style="color:var(--gold2)">PROJECTS</code> list just before the closing <code style="color:var(--gold2)">];</code>, and fill it in:</p>
+          <pre id="snippet">{
+  title: "Your project title",
+  category: "Commercials",
+  description: "What this film is, who it was made for, and what it achieved.",
+  thumbnail: "assets/my-thumbnail.jpg",
+  video: "assets/videos/my-film.mp4",
+  duration: "0:45"
+},</pre>
+          <button class="copy-btn" id="copySnippet" type="button">Copy this template</button>
+          <p style="color:var(--muted);margin:1rem 0 0;font-size:.92rem">Use an existing category name — spelled exactly the same, including capitals — to file it under that filter, or type a new category and a new filter button appears automatically.</p>
+        </div>
+
+        <div class="guide-card reveal">
+          <h3>Deploying to Netlify &amp; receiving enquiries</h3>
+          <ol>
+            <li>Keep the package structure as it is: <code>index.html</code> at the top level, with the <code>assets</code> folder beside it. No build command is needed — it is a plain static site.</li>
+            <li>In Netlify, choose <b>Add new site → Deploy manually</b> and drag in the unzipped project folder (the one containing <code>index.html</code>). Only do this when you are ready to publish.</li>
+            <li>The enquiry form is already configured for <b>Netlify Forms</b>: it is named <code>project-enquiry</code> in the static HTML with the detection attributes Netlify needs, so Netlify registers it automatically during that first deploy. Do not rename the form or its fields without redeploying, or Netlify will not recognise the change.</li>
+            <li>To read enquiries: open your site in the <b>Netlify dashboard</b>, go to <b>Forms</b>, then <b>project-enquiry</b>. Each submission shows the visitor's name, reply contact, service and message. Check the spam view too, in case a genuine enquiry is filtered.</li>
+            <li>To be emailed about new enquiries: in <b>Forms</b>, open the form notifications settings and add an <b>email notification</b> to your own email address. You can also export submissions as a CSV from the same Forms area.</li>
+            <li>After any later edit — new videos, contact details, socials — redeploy by dragging the updated folder into the site's <b>Deploys</b> page.</li>
+          </ol>
+        </div>
+
+        <div class="guide-card reveal">
+          <h3>Still to configure &amp; test after deployment</h3>
+          <ul>
+            <li><b>Send a test enquiry</b> on the live Netlify site and confirm it appears under <b>Forms → project-enquiry</b>. The form only delivers once the site is deployed on Netlify — submitting it in this preview does not reach you.</li>
+            <li>If <code>project-enquiry</code> does not appear under Forms after deploying, check that <b>form detection</b> is enabled in the site's Forms settings, then redeploy.</li>
+            <li>Add the <b>email notification</b> above, then send another test to confirm the alert arrives.</li>
+            <li>Fill in your real <b>email, phone / WhatsApp, location and social links</b> in the <code>SITE</code> list — they are still blank placeholders.</li>
+            <li>Replace the <b>placeholder videos and showreel</b> with your real projects, then check each one plays on the live site. YouTube and Vimeo videos must allow embedding.</li>
+            <li>Optionally connect a <b>custom domain</b> in Netlify's domain settings; Netlify provides HTTPS for it.</li>
+          </ul>
+        </div>
+      </div>
+
+      <p class="guide-note reveal"><b>Contact &amp; socials:</b> in the same EDIT HERE area, fill in the <code style="color:var(--gold2)">SITE</code> list — email, phone, location and your Instagram, TikTok, YouTube and LinkedIn links. The contact section updates from that one place. Enquiries themselves are delivered by Netlify Forms to your Netlify dashboard, not by email, unless you add the email notification described above. <b>The showreel</b> is the entry right after <code style="color:var(--gold2)">SITE</code>, called <code style="color:var(--gold2)">SHOWREEL</code> — set its <b>video</b> the same way as a project. <b>Reordering or removing projects:</b> the gallery follows the order of the <code style="color:var(--gold2)">PROJECTS</code> list, so move a block up or down to reorder, or delete its whole block (including the trailing comma) to remove it.</p>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="wrap contact-grid">
+      <div>
+        <span class="eyebrow">Start a project</span>
+        <h2>Have an idea?<br><span class="serif-i">Let's create it.</span></h2>
+        <p class="intro">Tell us what you are imagining — a commercial, a brand look, a voice — and we will shape it into something cinematic.</p>
+        <ul class="contact-list" id="contactList"></ul>
+        <div class="socials" id="socials"></div>
+      </div>
+
+      <!-- Netlify Forms: this form must stay in the static HTML with its
+           name, method, data-netlify and honeypot attributes so Netlify
+           detects and registers it at deploy time. Submissions then
+           appear in the Netlify dashboard under Forms → project-enquiry. -->
+      <form id="enquiryForm" name="project-enquiry" method="POST" action="/?enquiry=sent#contact" data-netlify="true" netlify-honeypot="bot-field">
+        <input type="hidden" name="form-name" value="project-enquiry">
+        <p hidden aria-hidden="true">
+          <label>Leave this field empty
+            <input name="bot-field" type="text" tabindex="-1" autocomplete="off">
+          </label>
+        </p>
+        <h3>Project enquiry</h3>
+        <label>Your name *
+          <input name="name" type="text" autocomplete="name" placeholder="Your name" required>
+        </label>
+        <label>Your email or WhatsApp *
+          <input name="contact" type="text" autocomplete="email" placeholder="So we can reply to you" required>
+        </label>
+        <label>I'm interested in
+          <select name="service">
+            <option value="AI Video Production / Commercial">AI Video / Commercial</option>
+            <option value="AI Image Creation / Branding / Social Visuals">AI Image / Branding / Social</option>
+            <option value="AI Voiceover / Audio Production">AI Voiceover / Audio</option>
+            <option value="Something else">Something else</option>
+          </select>
+        </label>
+        <label>About your project *
+          <textarea name="message" placeholder="What are you creating, and who is it for?" required></textarea>
+        </label>
+        <div class="form-actions">
+          <button class="btn" type="submit" id="sendBtn">Send enquiry</button>
+        </div>
+        <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+        <p class="form-note" id="formNote">We'll reply using the contact details you provide above.</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span class="tagline">Create. Transform. Achieve.</span>
+    <span>ATA INNOVATE HUB — AI-Powered Visuals &amp; Creative Content for Modern Brands</span>
+    <a href="#top">Back to top ↑</a>
+  </div>
+</footer>
+
+<!-- PROJECT MODAL -->
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+  <div class="modal-box">
+    <div class="modal-media" id="modalMedia">
+      <button class="modal-close" id="modalClose" aria-label="Close">✕</button>
+    </div>
+    <div class="modal-body">
+      <span class="tag" id="modalCategory"></span>
+      <h3 id="modalTitle"></h3>
+      <p id="modalDescription"></p>
+    </div>
+  </div>
+</div>
+
+<script>
+/* =====================================================================
+   ✏️  EDIT HERE — everything Mona needs to change lives in this block.
+   ---------------------------------------------------------------------
+   1. SITE      → contact details + social links (leave "" if not ready)
+   2. SHOWREEL  → the big featured film near the top
+   3. PROJECTS  → the video gallery. One block per project.
+        video:     "assets/videos/my-film.mp4"   (your own MP4 file —
+                   create the assets/videos folder if needed)
+                   or a YouTube link (watch / Shorts / live / youtu.be)
+                   or a Vimeo link (private links keep their hash)
+                   or ""  to keep it as a placeholder
+        thumbnail: "assets/my-thumbnail.jpg"
+        category:  reuse a name exactly (capitals included) to group
+                   projects, or invent a new one for a new filter
+        Keep the quotation marks; avoid double quotes inside your text.
+        After saving, re-upload the changed files to Netlify.
+   ===================================================================== */
+
+var SITE = {
+  email: "",        // e.g. "hello@atainnovatehub.com"
+  phone: "",        // e.g. "+234 ..."
+  location: "",     // e.g. "Lagos, Nigeria"
+  socials: {
+    Instagram: "",  // paste full profile links
+    TikTok: "",
+    YouTube: "",
+    LinkedIn: ""
+  }
+};
+
+var SHOWREEL = {
+  title: "ATA INNOVATE HUB — Showreel",
+  category: "Showreel",
+  description: "Placeholder for your showreel. Replace this with a short line about the film once your reel is ready.",
+  thumbnail: "assets/images/hero-studio.webp",
+  video: "",        // ← paste your showreel MP4 path or YouTube/Vimeo link
+  duration: "0:00"
+};
+
+var PROJECTS = [
+  {
+    title: "Placeholder Project 01",
+    category: "Commercials",
+    description: "Placeholder description — replace with what this commercial was made for, the idea behind it, and the result it delivered.",
+    thumbnail: "assets/images/placeholder-commercial.webp",
+    video: "",
+    duration: "0:00"
+  },
+  {
+    title: "Placeholder Project 02",
+    category: "Visual Storytelling",
+    description: "Placeholder description — replace with the story this film tells and how it was brought to life.",
+    thumbnail: "assets/images/placeholder-story.webp",
+    video: "",
+    duration: "0:00"
+  },
+  {
+    title: "Placeholder Project 03",
+    category: "Social Media",
+    description: "Placeholder description — replace with the platform, format and purpose of this social video.",
+    thumbnail: "assets/images/placeholder-commercial.webp",
+    video: "",
+    duration: "0:00"
+  },
+  {
+    title: "Placeholder Project 04",
+    category: "Brand Films",
+    description: "Placeholder description — replace with the brand story this film was created to tell.",
+    thumbnail: "assets/images/hero-studio.webp",
+    video: "",
+    duration: "0:00"
+  },
+  {
+    title: "Placeholder Project 05",
+    category: "Commercials",
+    description: "Placeholder description — replace with the product or service featured and the creative approach.",
+    thumbnail: "assets/images/placeholder-story.webp",
+    video: "",
+    duration: "0:00"
+  },
+  {
+    title: "Placeholder Project 06",
+    category: "Visual Storytelling",
+    description: "Placeholder description — replace with a short note on this piece and what makes it special.",
+    thumbnail: "assets/images/placeholder-audio.webp",
+    video: "",
+    duration: "0:00"
+  },
+];
+
+/* ======================= end of EDIT HERE ======================= */
+
+(function () {
+  "use strict";
+  var $ = function (s) { return document.querySelector(s); };
+  var esc = function (s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  };
+  var PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.8v16.4c0 .9 1 1.5 1.8 1L21 13a1.2 1.2 0 0 0 0-2L7.8 2.8C7 2.3 6 2.9 6 3.8z"/></svg>';
+
+  /* Marquee */
+  var words = ["AI Video Production", "Commercials", "Visual Storytelling", "AI Image Creation",
+               "Branding", "Social Media Visuals", "AI Voiceovers", "Audio Production"];
+  var seq = words.map(function (w) { return "<span><i>◆</i>" + esc(w) + "</span>"; }).join("");
+  $("#marqueeTrack").innerHTML = seq + seq;
+
+  /* Mobile menu */
+  var menuBtn = $("#menuBtn"), mobileMenu = $("#mobileMenu");
+  function setMenu(open) {
+    mobileMenu.classList.toggle("open", open);
+    document.querySelector("header").classList.toggle("menu-open", open);
+    menuBtn.setAttribute("aria-expanded", String(open));
+    menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    menuBtn.textContent = open ? "✕" : "☰";
+  }
+  menuBtn.addEventListener("click", function () {
+    setMenu(!mobileMenu.classList.contains("open"));
+  });
+  mobileMenu.addEventListener("click", function (e) {
+    if (e.target.tagName === "A") setMenu(false);
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && mobileMenu.classList.contains("open")) {
+      setMenu(false); menuBtn.focus();
+    }
+  });
+
+  /* Copy helper with fallback for browsers that block the clipboard API */
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).then(function () { return true; },
+        function () { return legacyCopy(text); });
+    }
+    return Promise.resolve(legacyCopy(text));
+  }
+  function legacyCopy(text) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (err) { ok = false; }
+    ta.remove();
+    return ok;
+  }
+
+  /* Video embed helper: MP4 file, YouTube, or Vimeo */
+  function embedHTML(project) {
+    var v = (project.video || "").trim();
+    if (!v) return null;
+    var yt = v.match(/(?:youtube(?:-nocookie)?\.com\/(?:watch\?[^#]*\bv=|shorts\/|live\/|embed\/|v\/)|youtu\.be\/)([\w-]{6,})/i);
+    if (yt) return '<iframe src="https://www.youtube.com/embed/' + yt[1] + '?autoplay=1&rel=0" title="' +
+      esc(project.title) + '" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
+    var vm = v.match(/vimeo\.com\/(?:channels\/[^/?#]+\/|groups\/[^/?#]+\/videos\/|album\/\d+\/video\/|video\/)?(\d+)(?:\/([a-zA-Z0-9]+))?/i);
+    if (vm) {
+      var hash = vm[2] || (v.match(/[?&]h=([a-zA-Z0-9]+)/) || [])[1] || "";
+      return '<iframe src="https://player.vimeo.com/video/' + vm[1] + "?autoplay=1" +
+        (hash ? "&h=" + hash : "") + '" title="' + esc(project.title) +
+        '" allow="autoplay; picture-in-picture" allowfullscreen></iframe>';
+    }
+    if (/\.(mp4|webm|mov|m4v|ogv)(\?|#|$)/i.test(v)) {
+      return '<video src="' + esc(v) + '" poster="' + esc(project.thumbnail || "assets/images/hero-studio.webp") +
+        '" controls autoplay playsinline></video>';
+    }
+    return '<img src="' + esc(project.thumbnail || "assets/images/hero-studio.webp") + '" alt="">' +
+      '<div class="modal-slate"><div class="inner">' +
+        '<span class="tag">Video link not recognised</span>' +
+        '<h3 style="margin-top:.9rem">This link cannot play here</h3>' +
+        "<p>Use an MP4 file path, or a YouTube or Vimeo link, in the PROJECTS list.</p>" +
+      "</div></div>";
+  }
+
+  /* Modal player */
+  var modal = $("#modal"), modalMedia = $("#modalMedia");
+  var lastFocus = null;
+  function openProject(project) {
+    lastFocus = document.activeElement;
+    var embed = embedHTML(project);
+    modalMedia.classList.toggle("is-placeholder", !embed);
+    var media = embed ||
+      '<img src="' + esc(project.thumbnail || "assets/images/hero-studio.webp") + '" alt="">' +
+      '<div class="modal-slate"><div class="inner">' +
+        '<span class="tag">Placeholder video</span>' +
+        '<h3 style="margin-top:.9rem">Your film will play here</h3>' +
+        '<p>Add this project\'s MP4 file or YouTube / Vimeo link in the PROJECTS list and it will play in this window.</p>' +
+      "</div></div>";
+    modalMedia.innerHTML = '<button class="modal-close" id="modalClose" aria-label="Close">✕</button>' + media;
+    $("#modalCategory").textContent = project.category;
+    $("#modalTitle").textContent = project.title;
+    $("#modalDescription").textContent = project.description;
+    modal.hidden = false;
+    requestAnimationFrame(function () { modal.classList.add("open"); });
+    document.body.style.overflow = "hidden";
+    $("#modalClose").addEventListener("click", closeModal);
+    $("#modalClose").focus();
+    var vid = modalMedia.querySelector("video");
+    if (vid) vid.addEventListener("error", function () {
+      modalMedia.classList.add("is-placeholder");
+      modalMedia.innerHTML = '<button class="modal-close" id="modalClose" aria-label="Close">✕</button>' +
+        '<img src="' + esc(project.thumbnail || "assets/images/hero-studio.webp") + '" alt="">' +
+        '<div class="modal-slate"><div class="inner">' +
+          '<span class="tag">Video could not load</span>' +
+          '<h3 style="margin-top:.9rem">Check the video file</h3>' +
+          "<p>The file path in the PROJECTS list may be wrong, or the file may not have been uploaded yet.</p>" +
+        "</div></div>";
+      $("#modalClose").addEventListener("click", closeModal);
+      $("#modalClose").focus();
+    }, true);
+  }
+  function closeModal() {
+    modal.classList.remove("open");
+    modal.hidden = true;
+    modalMedia.innerHTML = "";
+    document.body.style.overflow = "";
+    if (lastFocus) lastFocus.focus();
+  }
+  modal.addEventListener("click", function (e) { if (e.target === modal) closeModal(); });
+  document.addEventListener("keydown", function (e) {
+    if (!modal.classList.contains("open")) return;
+    if (e.key === "Escape") closeModal();
+    if (e.key === "Tab") {
+      var focusables = modal.querySelectorAll("button, video[controls], iframe, a[href]");
+      if (!focusables.length) return;
+      var first = focusables[0], last = focusables[focusables.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  });
+
+  /* Showreel */
+  $("#reelPlayer").innerHTML =
+    '<img src="' + esc(SHOWREEL.thumbnail || "assets/images/hero-studio.webp") + '" alt="Showreel placeholder — cinematic film studio">' +
+    '<div class="player-ui">' +
+      '<div class="player-top"><span class="tag">' + (SHOWREEL.video ? "Showreel" : "Placeholder showreel") + '</span>' +
+      '<span class="duration">' + esc(SHOWREEL.duration) + "</span></div>" +
+      '<button class="play-btn" id="reelPlay" aria-label="Play showreel">' + PLAY + "</button>" +
+      '<div class="player-bottom"><div><h3>' + esc(SHOWREEL.title) + "</h3><p>" + esc(SHOWREEL.description) +
+      "</p></div></div>" +
+    "</div>";
+  $("#reelPlay").addEventListener("click", function () { openProject(SHOWREEL); });
+
+  /* Gallery + filters */
+  var gallery = $("#gallery"), filtersEl = $("#filters"), emptyEl = $("#galleryEmpty");
+  PROJECTS.forEach(function (p) {
+    p.title = p.title || "Untitled project";
+    p.category = p.category || "Uncategorised";
+    p.description = p.description || "";
+    p.thumbnail = p.thumbnail || "assets/images/hero-studio.webp";
+    p.duration = p.duration || "";
+  });
+  var categories = ["All"];
+  PROJECTS.forEach(function (p) { if (categories.indexOf(p.category) === -1) categories.push(p.category); });
+
+  function renderGallery(active) {
+    var list = PROJECTS.filter(function (p) { return active === "All" || p.category === active; });
+    emptyEl.hidden = list.length > 0;
+    gallery.innerHTML = list.map(function (p) {
+      var idx = PROJECTS.indexOf(p);
+      return '<button class="card" type="button" data-idx="' + idx + '" aria-label="Open ' + esc(p.title) + '">' +
+        '<span class="card-media" style="display:block">' +
+          '<img src="' + esc(p.thumbnail) + '" alt="Placeholder thumbnail for ' + esc(p.title) + '" loading="lazy">' +
+          '<span class="tag">' + esc(p.category) + "</span>" +
+          '<span class="card-play">' + PLAY + "</span>" +
+        "</span>" +
+        '<span class="card-body" style="display:block">' +
+          "<h3>" + esc(p.title) + "</h3><p>" + esc(p.description) + "</p>" +
+          '<span class="card-meta"><span class="gold">' + (p.video ? "Watch film" : "Placeholder") +
+          "</span><span>" + esc(p.duration) + "</span></span>" +
+        "</span></button>";
+    }).join("");
+    Array.prototype.forEach.call(gallery.querySelectorAll(".card"), function (card) {
+      card.addEventListener("click", function () { openProject(PROJECTS[Number(card.dataset.idx)]); });
+    });
+  }
+  filtersEl.innerHTML = categories.map(function (c, i) {
+    return '<button class="filter" type="button" data-cat="' + esc(c) + '" aria-pressed="' + (i === 0) + '">' + esc(c) + "</button>";
+  }).join("");
+  filtersEl.addEventListener("click", function (e) {
+    var btn = e.target.closest(".filter");
+    if (!btn) return;
+    Array.prototype.forEach.call(filtersEl.querySelectorAll(".filter"), function (b) {
+      b.setAttribute("aria-pressed", String(b === btn));
+    });
+    renderGallery(btn.dataset.cat);
+  });
+  renderGallery("All");
+
+  /* Contact details + socials from SITE */
+  var rows = [
+    ["Email", SITE.email || "Add your email in the SITE list"],
+    ["Phone / WhatsApp", SITE.phone || "Add your number in the SITE list"],
+    ["Location", SITE.location || "Add your location in the SITE list"]
+  ];
+  $("#contactList").innerHTML = rows.map(function (r) {
+    var val;
+    if (r[0] === "Email" && SITE.email) {
+      val = '<a class="v" href="mailto:' + esc(SITE.email) + '" style="text-decoration:none">' + esc(r[1]) + "</a>";
+    } else if (r[0] === "Phone / WhatsApp" && SITE.phone) {
+      val = '<a class="v" href="tel:' + esc(SITE.phone.replace(/[^+\d]/g, "")) +
+        '" style="text-decoration:none">' + esc(r[1]) + "</a>";
+    } else {
+      val = '<span class="v">' + esc(r[1]) + "</span>";
+    }
+    return "<li><span class=\"k\">" + esc(r[0]) + "</span>" + val + "</li>";
+  }).join("");
+
+  $("#socials").innerHTML = Object.keys(SITE.socials).map(function (name) {
+    var url = (SITE.socials[name] || "").trim();
+    if (url && !/^https?:\/\//i.test(url)) url = "https://" + url;
+    return url
+      ? '<a href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(name) + " ↗</a>"
+      : "<span>" + esc(name) + " — link to add</span>";
+  }).join("");
+
+  /* Enquiry form: Netlify Forms submission.
+     The static form above (name="project-enquiry", data-netlify="true",
+     hidden form-name field, honeypot) is what Netlify detects at deploy
+     time. This handler submits the same fields by AJAX so the visitor
+     stays on the page; without JavaScript the form posts natively to
+     its action URL and Netlify handles it the same way. Submissions
+     appear in the Netlify dashboard under Forms -> project-enquiry.
+     Copying is kept only as a fallback if the submission cannot be
+     delivered (for example, in this preview, before Netlify deploy). */
+  var enquiryForm = $("#enquiryForm"), sendBtn = $("#sendBtn"), formStatus = $("#formStatus");
+  if (/[?&]enquiry=sent\b/.test(window.location.search)) {
+    formStatus.textContent = "Thank you \u2014 your enquiry has been sent. We'll reply using the contact details you provided.";
+  }
+  enquiryForm.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var f = new FormData(enquiryForm);
+    var fallbackText = "Project enquiry \u2014 " + f.get("service") + "\n\n" +
+      "Name: " + (f.get("name") || "") + "\n" +
+      "Reply to: " + (f.get("contact") || "") + "\n" +
+      "Interested in: " + f.get("service") + "\n\n" +
+      (f.get("message") || "") + "\n";
+    sendBtn.disabled = true;
+    sendBtn.textContent = "Sending\u2026";
+    formStatus.textContent = "";
+    fetch("/", {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: new URLSearchParams(f).toString()
+    }).then(function (res) {
+      if (!res.ok) throw new Error("Submission failed: " + res.status);
+      enquiryForm.reset();
+      sendBtn.textContent = "Enquiry sent \u2713";
+      formStatus.textContent = "Thank you \u2014 your enquiry has been sent. We'll reply using the contact details you provided.";
+      setTimeout(function () { sendBtn.textContent = "Send enquiry"; }, 4000);
+    }).catch(function () {
+      sendBtn.textContent = "Send enquiry";
+      copyText(fallbackText).then(function (ok) {
+        formStatus.textContent = ok
+          ? "We couldn't send that from here, so your enquiry has been copied instead \u2014 paste it into an email or message and it won't be lost."
+          : "We couldn't send that from here. Please copy your enquiry text and send it by email or message instead.";
+      });
+    }).then(function () {
+      sendBtn.disabled = false;
+    });
+  });
+
+  /* Copy template button */
+  $("#copySnippet").addEventListener("click", function () {
+    var btn = this;
+    copyText($("#snippet").textContent.trim()).then(function (ok) {
+      btn.textContent = ok ? "Copied ✓" : "Copy failed — select the text above";
+      setTimeout(function () { btn.textContent = "Copy this template"; }, 3200);
+    });
+  });
+
+  /* Reveal on scroll */
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
+      });
+    }, { threshold: 0.12 });
+    Array.prototype.forEach.call(document.querySelectorAll(".reveal"), function (el) { io.observe(el); });
+  } else {
+    Array.prototype.forEach.call(document.querySelectorAll(".reveal"), function (el) { el.classList.add("in"); });
+  }
+})();
+</script>
+</body>
+</html>

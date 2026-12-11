@@ -1,0 +1,7 @@
+[build]
+  publish = "."
+  # No build command is needed. This is a static site.
+  # Netlify serves index.html at the root.
+
+# Optional: always serve the latest index.html for the root path.
+# Leave the rest as Netlify defaults unless you need something specific.
