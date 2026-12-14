@@ -295,7 +295,9 @@
     border:1px solid var(--line);border-radius:var(--radius);
   }
   .modal-media{position:relative;aspect-ratio:16/9;background:#000}
-  .modal-media img,.modal-media video,.modal-media iframe{width:100%;height:100%;object-fit:cover;border:0;display:block}
+  .modal-media img{width:100%;height:100%;object-fit:cover;border:0;display:block}
+  .modal-media video,.modal-media iframe{width:100%;height:100%;object-fit:contain;border:0;display:block;background:#000}
+  .modal-media.is-vertical{aspect-ratio:9/16;width:min(100%,calc(76svh * 9 / 16));margin-inline:auto}
   .modal-slate{
     position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:1.5rem;
     background:linear-gradient(to top,rgba(5,4,3,.85),rgba(5,4,3,.25));
@@ -618,17 +620,17 @@ var SHOWREEL = {
 };
 
 var PROJECTS = [
-  { title: "ShuWheels — Sports Car Film", category: "Social Media", description: "Vertical automotive film from showroom reveal to city dusk drive.", thumbnail: "assets/posters/shuwheels-sports-car-poster.jpg", video: "https://www.youtube.com/shorts/fZMn4dxwua8", duration: "0:25" },
-  { title: "ATA INNOVATE HUB — Self Promo", category: "Brand Films", description: "Cinematic ads for every niche — a 12-second introduction to the studio.", thumbnail: "assets/posters/ata-self-promo-poster.jpg", video: "https://www.youtube.com/shorts/gEw1rklmnbM", duration: "0:12" },
-  { title: "SHU Cocoa Glow", category: "Commercials", description: "Premium body-butter spot built around a chocolate-swirl reveal.", thumbnail: "assets/posters/shu-cocoa-glow-poster.jpg", video: "https://www.youtube.com/shorts/K3MjYKxEGD4", duration: "0:24" },
-  { title: "MunchPop Snack", category: "Commercials", description: "Bright product commercial ending on a bold packshot.", thumbnail: "assets/posters/munchpop-snack-poster.jpg", video: "https://www.youtube.com/shorts/KWoG81qUV4Q", duration: "0:20" },
-  { title: "Peak Milk — Start Strong", category: "Commercials", description: "Breakfast spot featuring a real brand, created as uncommissioned concept work.", thumbnail: "assets/posters/peak-milk-poster.jpg", video: "https://www.youtube.com/shorts/nm6QVtIWTkk", duration: "0:20" },
-  { title: "ROJET Hospitality", category: "Brand Films", description: "Presenter-led hospitality brand film with duo end frame.", thumbnail: "assets/posters/rojet-hospitality-poster.jpg", video: "https://www.youtube.com/shorts/Cl8FeU5jA2E", duration: "0:19" },
+  { title: "ShuWheels — Sports Car Film", category: "Social Media", description: "Vertical automotive film from showroom reveal to city dusk drive.", thumbnail: "assets/posters/shuwheels-sports-car-poster.jpg", video: "https://www.youtube.com/shorts/fZMn4dxwua8", duration: "0:25", orientation: "vertical" },
+  { title: "ATA INNOVATE HUB — Self Promo", category: "Brand Films", description: "Cinematic ads for every niche — a 12-second introduction to the studio.", thumbnail: "assets/posters/ata-self-promo-poster.jpg", video: "https://www.youtube.com/shorts/gEw1rklmnbM", duration: "0:12", orientation: "vertical" },
+  { title: "SHU Cocoa Glow", category: "Commercials", description: "Premium body-butter spot built around a chocolate-swirl reveal.", thumbnail: "assets/posters/shu-cocoa-glow-poster.jpg", video: "https://www.youtube.com/shorts/K3MjYKxEGD4", duration: "0:24", orientation: "vertical" },
+  { title: "MunchPop Snack", category: "Commercials", description: "Bright product commercial ending on a bold packshot.", thumbnail: "assets/posters/munchpop-snack-poster.jpg", video: "https://www.youtube.com/shorts/KWoG81qUV4Q", duration: "0:20", orientation: "vertical" },
+  { title: "Peak Milk — Start Strong", category: "Commercials", description: "Breakfast spot featuring a real brand, created as uncommissioned concept work.", thumbnail: "assets/posters/peak-milk-poster.jpg", video: "https://www.youtube.com/shorts/nm6QVtIWTkk", duration: "0:20", orientation: "vertical" },
+  { title: "ROJET Hospitality", category: "Brand Films", description: "Presenter-led hospitality brand film with duo end frame.", thumbnail: "assets/posters/rojet-hospitality-poster.jpg", video: "https://www.youtube.com/shorts/Cl8FeU5jA2E", duration: "0:19", orientation: "vertical" },
   { title: "WAFO Estates", category: "Brand Films", description: "Real-estate presenter tour — gate, interior, pool and close, trimmed for portfolio.", thumbnail: "assets/posters/wafo-estates-30s-poster.jpg", video: "https://youtu.be/rshsD4pVCFc", duration: "0:31" },
   { title: "Noir Moss Fragrance", category: "Visual Storytelling", description: "Cinematic forest unboxing revealing a fragrance bottle.", thumbnail: "assets/posters/noir-moss-fragrance-poster.jpg", video: "https://youtu.be/1W9CUYlF_JA", duration: "0:30" },
   { title: "Groundnut Processing — Field to Bottle", category: "Visual Storytelling", description: "Industrial value-chain film following groundnuts from field harvest through processing to bottled Purity Gold oil.", thumbnail: "assets/posters/groundnut-processing-poster.jpg", video: "https://youtu.be/cW6AQZxShhM", duration: "0:56" },
-  { title: "Fashion Film — Three Looks", category: "Visual Storytelling", description: "Ten-second vertical fashion film across street, ankara and beach looks.", thumbnail: "assets/posters/fashion-film-poster.jpg", video: "https://www.youtube.com/shorts/fkwTKYduXos", duration: "0:10" },
-  { title: "ShuFrag Fragrance", category: "Social Media", description: "Presenter-led fragrance spot made for social feeds.", thumbnail: "assets/posters/shufrag-fragrance-poster.jpg", video: "assets/videos/shufrag-fragrance.mp4", duration: "0:20" },
+  { title: "Fashion Film — Three Looks", category: "Visual Storytelling", description: "Ten-second vertical fashion film across street, ankara and beach looks.", thumbnail: "assets/posters/fashion-film-poster.jpg", video: "https://www.youtube.com/shorts/fkwTKYduXos", duration: "0:10", orientation: "vertical" },
+  { title: "ShuFrag Fragrance", category: "Social Media", description: "Presenter-led fragrance spot made for social feeds.", thumbnail: "assets/posters/shufrag-fragrance-poster.jpg", video: "assets/videos/shufrag-fragrance.mp4", duration: "0:20", orientation: "vertical" },
   { title: "ShuTV Street Reporter", category: "Social Media", description: "Night-market reporter piece capturing Lagos street energy.", thumbnail: "assets/posters/shutv-street-reporter-poster.jpg", video: "assets/videos/shutv-street-reporter.mp4", duration: "0:17" }
 ];
 
@@ -724,6 +726,7 @@ var PROJECTS = [
     lastFocus = document.activeElement;
     var embed = embedHTML(project);
     modalMedia.classList.toggle("is-empty", !embed);
+    modalMedia.classList.toggle("is-vertical", project.orientation === "vertical" || /\/shorts\//.test(project.video || ""));
     var media = embed ||
       '<img src="' + esc(project.thumbnail || "assets/images/hero-studio.webp") + '" alt="">' +
       '<div class="modal-slate"><div class="inner">' +
@@ -758,6 +761,7 @@ var PROJECTS = [
     modal.classList.remove("open");
     modal.hidden = true;
     modalMedia.innerHTML = "";
+    modalMedia.classList.remove("is-vertical");
     document.body.style.overflow = "";
     if (lastFocus) lastFocus.focus();
   }
