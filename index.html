@@ -117,7 +117,7 @@
   .sec-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:1.2rem;margin-bottom:2.4rem}
   .sec-head h2{font-size:clamp(2.1rem,5.4vw,3.6rem);margin-top:.6rem}
   .sec-head p{max-width:30rem;color:var(--muted);margin:0}
-  .placeholder-note{
+  .concept-note{
     display:inline-flex;gap:.5rem;align-items:center;font-size:.8rem;font-weight:700;color:var(--gold2);
     border:1px dashed rgba(217,168,78,.55);border-radius:999px;padding:.45rem .95rem;background:rgba(217,168,78,.07);
   }
@@ -173,6 +173,12 @@
   .card:hover .card-media img{transform:scale(1.045)}
   .card-media::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(5,4,3,.55),transparent 55%)}
   .card-media .tag{position:absolute;top:.9rem;left:.9rem;z-index:2}
+
+  .brand-logo{width:46px;height:46px;object-fit:contain;flex:none}
+  .foot-brand{display:flex;align-items:center;gap:.8rem}
+  .foot-logo{width:52px;height:52px;object-fit:contain}
+  .card-media .concept-tag{position:absolute;bottom:.9rem;left:.9rem;z-index:2}
+
   .card-play{
     position:absolute;right:.9rem;bottom:.9rem;z-index:2;width:46px;height:46px;border-radius:50%;
     border:1px solid rgba(239,201,135,.75);background:rgba(10,9,8,.5);display:grid;place-items:center;backdrop-filter:blur(6px);
@@ -318,8 +324,8 @@
     .guide-card,form{padding:1.25rem}
     .modal{padding:.6rem}
     .modal-body{padding:1.2rem 1.15rem 1.5rem}
-    .modal-media.is-placeholder{aspect-ratio:auto;min-height:240px}
-    .modal-media.is-placeholder img{position:absolute;inset:0}
+    .modal-media.is-empty{aspect-ratio:auto;min-height:240px}
+    .modal-media.is-empty img{position:absolute;inset:0}
     .modal-slate{padding:1.1rem}
     .modal-slate h3{font-size:1.4rem}
     .contact-list .v{text-align:left}
@@ -352,14 +358,13 @@
 <header>
   <div class="wrap nav">
     <a class="brand" href="#top" aria-label="ATA INNOVATE HUB — home">
-      <span class="brand-mark" aria-hidden="true">A</span>
+      <img class="brand-logo" src="assets/images/ata-logo.png" alt="" aria-hidden="true">
       <span class="brand-name"><b>ATA</b><span>Innovate Hub</span></span>
     </a>
     <nav class="nav-links" aria-label="Main">
       <a href="#work">Work</a>
       <a href="#services">Services</a>
       <a href="#about">About</a>
-      <a href="#guide">Owner guide</a>
       <a href="#contact">Contact</a>
     </nav>
     <a class="btn nav-cta" href="#contact" style="min-height:44px;padding:.6rem 1.3rem">Start a project</a>
@@ -369,7 +374,6 @@
     <a href="#work">Work</a>
     <a href="#services">Services</a>
     <a href="#about">About</a>
-    <a href="#guide">Owner guide</a>
     <a href="#contact">Contact</a>
   </nav>
 </header>
@@ -411,7 +415,7 @@
           <span class="eyebrow">Featured film</span>
           <h2>The showreel</h2>
         </div>
-        <span class="placeholder-note">Placeholder — your showreel goes here</span>
+        <span class="concept-note">Concept showcase</span>
       </div>
       <div class="player" id="reelPlayer"></div>
     </div>
@@ -425,7 +429,7 @@
           <span class="eyebrow">Video portfolio</span>
           <h2>Selected <span class="serif-i">work</span></h2>
         </div>
-        <p>Browse by category. Every tile below is a placeholder with its own title and description, ready to be swapped for a real project — see the owner guide further down.</p>
+        <p>Browse by category. Self-initiated concept pieces created to showcase what ATA INNOVATE HUB can produce for brands.</p>
       </div>
       <div class="filters" id="filters" role="group" aria-label="Filter projects by category"></div>
       <div class="grid" id="gallery"></div>
@@ -465,7 +469,7 @@
             <li>Campaign imagery</li><li>Product visuals</li><li>Brand identity visuals</li><li>Social media content</li>
           </ul>
         </div>
-        <div class="service-media"><img src="assets/images/placeholder-commercial.webp" alt="Luxury product bottle photographed in golden light on dark stone" loading="lazy"></div>
+        <div class="service-media"><img src="assets/images/service-image.webp" alt="Luxury product bottle photographed in golden light on dark stone" loading="lazy"></div>
       </article>
 
       <article class="service reveal">
@@ -477,7 +481,7 @@
             <li>Voiceovers</li><li>Commercial audio</li><li>Explainer narration</li><li>Sound design</li>
           </ul>
         </div>
-        <div class="service-media"><img src="assets/images/placeholder-audio.webp" alt="Studio microphone with a glowing golden sound waveform" loading="lazy"></div>
+        <div class="service-media"><img src="assets/images/service-audio.webp" alt="Studio microphone with a glowing golden sound waveform" loading="lazy"></div>
       </article>
     </div>
   </section>
@@ -499,72 +503,6 @@
     </div>
   </section>
 
-  <!-- OWNER GUIDE -->
-  <section class="guide" id="guide">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <div>
-          <span class="eyebrow">For Mona · Owner guide</span>
-          <h2>Running your <span class="serif-i">website</span></h2>
-        </div>
-        <p>No rebuilding or redesigning needed. Videos, contact details and social links live in one clearly marked area of <b style="color:var(--ink)">index.html</b> — search the file for <b style="color:var(--ink)">EDIT HERE</b> to jump straight to it. Deploying to Netlify and reading enquiries are covered below too.</p>
-      </div>
-
-      <div class="guide-grid">
-        <div class="guide-card reveal">
-          <h3>Replace a placeholder video</h3>
-          <ol>
-            <li>Open <code>index.html</code>, search for <b>EDIT HERE</b>, and find the <code>PROJECTS</code> list below it.</li>
-            <li>Pick a placeholder entry and change its <b>title</b>, <b>category</b> and <b>description</b> to your project's. Keep the quotation marks, and avoid double quotes inside your text.</li>
-            <li>Set <b>video</b> to either a file path such as <code>assets/videos/my-film.mp4</code> (create the <code>assets/videos</code> folder if it is not there yet, then drop the MP4 in — no spaces in the file name), or paste a YouTube link (watch, Shorts, live or youtu.be) or a Vimeo link, including private/unlisted Vimeo links with their hash.</li>
-            <li>Optionally set <b>thumbnail</b> to your own image in <code>assets/</code>, and <b>duration</b> to the running time.</li>
-            <li>Save. The gallery, filters and player update themselves. Once the site is live, re-upload the changed files to Netlify so visitors see the update.</li>
-          </ol>
-        </div>
-
-        <div class="guide-card">
-          <h3>Add a brand-new project</h3>
-          <p style="color:var(--muted);margin:0 0 1rem;font-size:.95rem">Copy this template, paste it into the <code style="color:var(--gold2)">PROJECTS</code> list just before the closing <code style="color:var(--gold2)">];</code>, and fill it in:</p>
-          <pre id="snippet">{
-  title: "Your project title",
-  category: "Commercials",
-  description: "What this film is, who it was made for, and what it achieved.",
-  thumbnail: "assets/my-thumbnail.jpg",
-  video: "assets/videos/my-film.mp4",
-  duration: "0:45"
-},</pre>
-          <button class="copy-btn" id="copySnippet" type="button">Copy this template</button>
-          <p style="color:var(--muted);margin:1rem 0 0;font-size:.92rem">Use an existing category name — spelled exactly the same, including capitals — to file it under that filter, or type a new category and a new filter button appears automatically.</p>
-        </div>
-
-        <div class="guide-card reveal">
-          <h3>Deploying to Netlify &amp; receiving enquiries</h3>
-          <ol>
-            <li>Keep the package structure as it is: <code>index.html</code> at the top level, with the <code>assets</code> folder beside it. No build command is needed — it is a plain static site.</li>
-            <li>In Netlify, choose <b>Add new site → Deploy manually</b> and drag in the unzipped project folder (the one containing <code>index.html</code>). Only do this when you are ready to publish.</li>
-            <li>The enquiry form is already configured for <b>Netlify Forms</b>: it is named <code>project-enquiry</code> in the static HTML with the detection attributes Netlify needs, so Netlify registers it automatically during that first deploy. Do not rename the form or its fields without redeploying, or Netlify will not recognise the change.</li>
-            <li>To read enquiries: open your site in the <b>Netlify dashboard</b>, go to <b>Forms</b>, then <b>project-enquiry</b>. Each submission shows the visitor's name, reply contact, service and message. Check the spam view too, in case a genuine enquiry is filtered.</li>
-            <li>To be emailed about new enquiries: in <b>Forms</b>, open the form notifications settings and add an <b>email notification</b> to your own email address. You can also export submissions as a CSV from the same Forms area.</li>
-            <li>After any later edit — new videos, contact details, socials — redeploy by dragging the updated folder into the site's <b>Deploys</b> page.</li>
-          </ol>
-        </div>
-
-        <div class="guide-card reveal">
-          <h3>Still to configure &amp; test after deployment</h3>
-          <ul>
-            <li><b>Send a test enquiry</b> on the live Netlify site and confirm it appears under <b>Forms → project-enquiry</b>. The form only delivers once the site is deployed on Netlify — submitting it in this preview does not reach you.</li>
-            <li>If <code>project-enquiry</code> does not appear under Forms after deploying, check that <b>form detection</b> is enabled in the site's Forms settings, then redeploy.</li>
-            <li>Add the <b>email notification</b> above, then send another test to confirm the alert arrives.</li>
-            <li>Fill in your real <b>email, phone / WhatsApp, location and social links</b> in the <code>SITE</code> list — they are still blank placeholders.</li>
-            <li>Replace the <b>placeholder videos and showreel</b> with your real projects, then check each one plays on the live site. YouTube and Vimeo videos must allow embedding.</li>
-            <li>Optionally connect a <b>custom domain</b> in Netlify's domain settings; Netlify provides HTTPS for it.</li>
-          </ul>
-        </div>
-      </div>
-
-      <p class="guide-note reveal"><b>Contact &amp; socials:</b> in the same EDIT HERE area, fill in the <code style="color:var(--gold2)">SITE</code> list — email, phone, location and your Instagram, TikTok, YouTube and LinkedIn links. The contact section updates from that one place. Enquiries themselves are delivered by Netlify Forms to your Netlify dashboard, not by email, unless you add the email notification described above. <b>The showreel</b> is the entry right after <code style="color:var(--gold2)">SITE</code>, called <code style="color:var(--gold2)">SHOWREEL</code> — set its <b>video</b> the same way as a project. <b>Reordering or removing projects:</b> the gallery follows the order of the <code style="color:var(--gold2)">PROJECTS</code> list, so move a block up or down to reorder, or delete its whole block (including the trailing comma) to remove it.</p>
-    </div>
-  </section>
 
   <!-- CONTACT -->
   <section id="contact">
@@ -618,7 +556,7 @@
 
 <footer>
   <div class="wrap foot">
-    <span class="tagline">Create. Transform. Achieve.</span>
+    <span class="foot-brand"><img class="foot-logo" src="assets/images/ata-logo.png" alt="ATA INNOVATE HUB logo"><span class="tagline">Create. Transform. Achieve.</span></span>
     <span>ATA INNOVATE HUB — AI-Powered Visuals &amp; Creative Content for Modern Brands</span>
     <a href="#top">Back to top ↑</a>
   </div>
@@ -640,17 +578,17 @@
 
 <script>
 /* =====================================================================
-   ✏️  EDIT HERE — everything Mona needs to change lives in this block.
+   ✏️  EDIT HERE — everything Solomon needs to change lives in this block.
    ---------------------------------------------------------------------
    1. SITE      → contact details + social links (leave "" if not ready)
    2. SHOWREEL  → the big featured film near the top
    3. PROJECTS  → the video gallery. One block per project.
-        video:     "assets/videos/my-film.mp4"   (your own MP4 file —
+        video:     "assets/videos/your-film.mp4"   (your own MP4 file —
                    create the assets/videos folder if needed)
                    or a YouTube link (watch / Shorts / live / youtu.be)
                    or a Vimeo link (private links keep their hash)
-                   or ""  to keep it as a placeholder
-        thumbnail: "assets/my-thumbnail.jpg"
+                   or ""  if no video yet
+        thumbnail: "assets/your-thumbnail.jpg"
         category:  reuse a name exactly (capitals included) to group
                    projects, or invent a new one for a new filter
         Keep the quotation marks; avoid double quotes inside your text.
@@ -658,75 +596,40 @@
    ===================================================================== */
 
 var SITE = {
-  email: "",        // e.g. "hello@atainnovatehub.com"
-  phone: "",        // e.g. "+234 ..."
-  location: "",     // e.g. "Lagos, Nigeria"
+  email: "solomonatanyebe@gmail.com",
+  phone: "+234 808 635 8033",
+  location: "Nigeria",
   socials: {
-    Instagram: "",  // paste full profile links
+    Instagram: "",
     TikTok: "",
-    YouTube: "",
-    LinkedIn: ""
+    YouTube: "https://www.youtube.com/@ATAInnovateHub",
+    LinkedIn: "https://www.linkedin.com/in/solomon-atashu-nyebe/",
+    "X (Twitter)": "https://x.com/ATAInnovateHub"
   }
 };
 
 var SHOWREEL = {
-  title: "ATA INNOVATE HUB — Showreel",
+  title: "ShuWheels — Sports Car Film",
   category: "Showreel",
-  description: "Placeholder for your showreel. Replace this with a short line about the film once your reel is ready.",
-  thumbnail: "assets/images/hero-studio.webp",
-  video: "",        // ← paste your showreel MP4 path or YouTube/Vimeo link
-  duration: "0:00"
+  description: "Vertical automotive film from showroom reveal to city dusk drive. Concept showcase.",
+  thumbnail: "assets/posters/shuwheels-sports-car-poster.jpg",
+  video: "https://www.youtube.com/shorts/fZMn4dxwua8",
+  duration: "0:25"
 };
 
 var PROJECTS = [
-  {
-    title: "Placeholder Project 01",
-    category: "Commercials",
-    description: "Placeholder description — replace with what this commercial was made for, the idea behind it, and the result it delivered.",
-    thumbnail: "assets/images/placeholder-commercial.webp",
-    video: "",
-    duration: "0:00"
-  },
-  {
-    title: "Placeholder Project 02",
-    category: "Visual Storytelling",
-    description: "Placeholder description — replace with the story this film tells and how it was brought to life.",
-    thumbnail: "assets/images/placeholder-story.webp",
-    video: "",
-    duration: "0:00"
-  },
-  {
-    title: "Placeholder Project 03",
-    category: "Social Media",
-    description: "Placeholder description — replace with the platform, format and purpose of this social video.",
-    thumbnail: "assets/images/placeholder-commercial.webp",
-    video: "",
-    duration: "0:00"
-  },
-  {
-    title: "Placeholder Project 04",
-    category: "Brand Films",
-    description: "Placeholder description — replace with the brand story this film was created to tell.",
-    thumbnail: "assets/images/hero-studio.webp",
-    video: "",
-    duration: "0:00"
-  },
-  {
-    title: "Placeholder Project 05",
-    category: "Commercials",
-    description: "Placeholder description — replace with the product or service featured and the creative approach.",
-    thumbnail: "assets/images/placeholder-story.webp",
-    video: "",
-    duration: "0:00"
-  },
-  {
-    title: "Placeholder Project 06",
-    category: "Visual Storytelling",
-    description: "Placeholder description — replace with a short note on this piece and what makes it special.",
-    thumbnail: "assets/images/placeholder-audio.webp",
-    video: "",
-    duration: "0:00"
-  },
+  { title: "ShuWheels — Sports Car Film", category: "Social Media", description: "Vertical automotive film from showroom reveal to city dusk drive.", thumbnail: "assets/posters/shuwheels-sports-car-poster.jpg", video: "https://www.youtube.com/shorts/fZMn4dxwua8", duration: "0:25" },
+  { title: "ATA INNOVATE HUB — Self Promo", category: "Brand Films", description: "Cinematic ads for every niche — a 12-second introduction to the studio.", thumbnail: "assets/posters/ata-self-promo-poster.jpg", video: "https://www.youtube.com/shorts/gEw1rklmnbM", duration: "0:12" },
+  { title: "SHU Cocoa Glow", category: "Commercials", description: "Premium body-butter spot built around a chocolate-swirl reveal.", thumbnail: "assets/posters/shu-cocoa-glow-poster.jpg", video: "https://www.youtube.com/shorts/K3MjYKxEGD4", duration: "0:24" },
+  { title: "MunchPop Snack", category: "Commercials", description: "Bright product commercial ending on a bold packshot.", thumbnail: "assets/posters/munchpop-snack-poster.jpg", video: "https://www.youtube.com/shorts/KWoG81qUV4Q", duration: "0:20" },
+  { title: "Peak Milk — Start Strong", category: "Commercials", description: "Breakfast spot featuring a real brand, created as uncommissioned concept work.", thumbnail: "assets/posters/peak-milk-poster.jpg", video: "https://www.youtube.com/shorts/nm6QVtIWTkk", duration: "0:20" },
+  { title: "ROJET Hospitality", category: "Brand Films", description: "Presenter-led hospitality brand film with duo end frame.", thumbnail: "assets/posters/rojet-hospitality-poster.jpg", video: "https://www.youtube.com/shorts/Cl8FeU5jA2E", duration: "0:19" },
+  { title: "WAFO Estates", category: "Brand Films", description: "Real-estate presenter tour — gate, interior, pool and close, trimmed for portfolio.", thumbnail: "assets/posters/wafo-estates-30s-poster.jpg", video: "https://youtu.be/rshsD4pVCFc", duration: "0:31" },
+  { title: "Noir Moss Fragrance", category: "Visual Storytelling", description: "Cinematic forest unboxing revealing a fragrance bottle.", thumbnail: "assets/posters/noir-moss-fragrance-poster.jpg", video: "https://youtu.be/1W9CUYlF_JA", duration: "0:30" },
+  { title: "Groundnut Processing — Field to Bottle", category: "Visual Storytelling", description: "Industrial value-chain film following groundnuts from field harvest through processing to bottled Purity Gold oil.", thumbnail: "assets/posters/groundnut-processing-poster.jpg", video: "https://youtu.be/cW6AQZxShhM", duration: "0:56" },
+  { title: "Fashion Film — Three Looks", category: "Visual Storytelling", description: "Ten-second vertical fashion film across street, ankara and beach looks.", thumbnail: "assets/posters/fashion-film-poster.jpg", video: "https://www.youtube.com/shorts/fkwTKYduXos", duration: "0:10" },
+  { title: "ShuFrag Fragrance", category: "Social Media", description: "Presenter-led fragrance spot made for social feeds.", thumbnail: "assets/posters/shufrag-fragrance-poster.jpg", video: "assets/videos/shufrag-fragrance.mp4", duration: "0:20" },
+  { title: "ShuTV Street Reporter", category: "Social Media", description: "Night-market reporter piece capturing Lagos street energy.", thumbnail: "assets/posters/shutv-street-reporter-poster.jpg", video: "assets/videos/shutv-street-reporter.mp4", duration: "0:17" }
 ];
 
 /* ======================= end of EDIT HERE ======================= */
@@ -820,16 +723,16 @@ var PROJECTS = [
   function openProject(project) {
     lastFocus = document.activeElement;
     var embed = embedHTML(project);
-    modalMedia.classList.toggle("is-placeholder", !embed);
+    modalMedia.classList.toggle("is-empty", !embed);
     var media = embed ||
       '<img src="' + esc(project.thumbnail || "assets/images/hero-studio.webp") + '" alt="">' +
       '<div class="modal-slate"><div class="inner">' +
-        '<span class="tag">Placeholder video</span>' +
+        '<span class="tag">Video unavailable</span>' +
         '<h3 style="margin-top:.9rem">Your film will play here</h3>' +
-        '<p>Add this project\'s MP4 file or YouTube / Vimeo link in the PROJECTS list and it will play in this window.</p>' +
+        '<p>This film is temporarily unavailable.</p>' +
       "</div></div>";
     modalMedia.innerHTML = '<button class="modal-close" id="modalClose" aria-label="Close">✕</button>' + media;
-    $("#modalCategory").textContent = project.category;
+    $("#modalCategory").textContent = project.category + " · Concept showcase";
     $("#modalTitle").textContent = project.title;
     $("#modalDescription").textContent = project.description;
     modal.hidden = false;
@@ -839,7 +742,7 @@ var PROJECTS = [
     $("#modalClose").focus();
     var vid = modalMedia.querySelector("video");
     if (vid) vid.addEventListener("error", function () {
-      modalMedia.classList.add("is-placeholder");
+      modalMedia.classList.add("is-empty");
       modalMedia.innerHTML = '<button class="modal-close" id="modalClose" aria-label="Close">✕</button>' +
         '<img src="' + esc(project.thumbnail || "assets/images/hero-studio.webp") + '" alt="">' +
         '<div class="modal-slate"><div class="inner">' +
@@ -873,9 +776,9 @@ var PROJECTS = [
 
   /* Showreel */
   $("#reelPlayer").innerHTML =
-    '<img src="' + esc(SHOWREEL.thumbnail || "assets/images/hero-studio.webp") + '" alt="Showreel placeholder — cinematic film studio">' +
+    '<img src="' + esc(SHOWREEL.thumbnail || "assets/images/hero-studio.webp") + '" alt="ShuWheels sports car film poster">' +
     '<div class="player-ui">' +
-      '<div class="player-top"><span class="tag">' + (SHOWREEL.video ? "Showreel" : "Placeholder showreel") + '</span>' +
+      '<div class="player-top"><span class="tag">' + "Showreel · Concept showcase" + '</span>' +
       '<span class="duration">' + esc(SHOWREEL.duration) + "</span></div>" +
       '<button class="play-btn" id="reelPlay" aria-label="Play showreel">' + PLAY + "</button>" +
       '<div class="player-bottom"><div><h3>' + esc(SHOWREEL.title) + "</h3><p>" + esc(SHOWREEL.description) +
@@ -902,13 +805,14 @@ var PROJECTS = [
       var idx = PROJECTS.indexOf(p);
       return '<button class="card" type="button" data-idx="' + idx + '" aria-label="Open ' + esc(p.title) + '">' +
         '<span class="card-media" style="display:block">' +
-          '<img src="' + esc(p.thumbnail) + '" alt="Placeholder thumbnail for ' + esc(p.title) + '" loading="lazy">' +
+          '<img src="' + esc(p.thumbnail) + '" alt="Poster for ' + esc(p.title) + '" loading="lazy">' +
           '<span class="tag">' + esc(p.category) + "</span>" +
+          '<span class="tag concept-tag">Concept showcase</span>' +
           '<span class="card-play">' + PLAY + "</span>" +
         "</span>" +
         '<span class="card-body" style="display:block">' +
           "<h3>" + esc(p.title) + "</h3><p>" + esc(p.description) + "</p>" +
-          '<span class="card-meta"><span class="gold">' + (p.video ? "Watch film" : "Placeholder") +
+          '<span class="card-meta"><span class="gold">' + "Watch film" +
           "</span><span>" + esc(p.duration) + "</span></span>" +
         "</span></button>";
     }).join("");
@@ -931,16 +835,16 @@ var PROJECTS = [
 
   /* Contact details + socials from SITE */
   var rows = [
-    ["Email", SITE.email || "Add your email in the SITE list"],
-    ["Phone / WhatsApp", SITE.phone || "Add your number in the SITE list"],
-    ["Location", SITE.location || "Add your location in the SITE list"]
-  ];
+    ["Email", SITE.email],
+    ["Phone / WhatsApp", SITE.phone],
+    ["Location", SITE.location]
+  ].filter(function (r) { return (r[1] || "").trim(); });
   $("#contactList").innerHTML = rows.map(function (r) {
     var val;
     if (r[0] === "Email" && SITE.email) {
       val = '<a class="v" href="mailto:' + esc(SITE.email) + '" style="text-decoration:none">' + esc(r[1]) + "</a>";
     } else if (r[0] === "Phone / WhatsApp" && SITE.phone) {
-      val = '<a class="v" href="tel:' + esc(SITE.phone.replace(/[^+\d]/g, "")) +
+      val = '<a class="v" href="https://wa.me/' + esc(SITE.phone.replace(/\D/g, "")) +
         '" style="text-decoration:none">' + esc(r[1]) + "</a>";
     } else {
       val = '<span class="v">' + esc(r[1]) + "</span>";
@@ -953,7 +857,7 @@ var PROJECTS = [
     if (url && !/^https?:\/\//i.test(url)) url = "https://" + url;
     return url
       ? '<a href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(name) + " ↗</a>"
-      : "<span>" + esc(name) + " — link to add</span>";
+      : "";
   }).join("");
 
   /* Enquiry form: Netlify Forms submission.
@@ -1002,14 +906,6 @@ var PROJECTS = [
     });
   });
 
-  /* Copy template button */
-  $("#copySnippet").addEventListener("click", function () {
-    var btn = this;
-    copyText($("#snippet").textContent.trim()).then(function (ok) {
-      btn.textContent = ok ? "Copied ✓" : "Copy failed — select the text above";
-      setTimeout(function () { btn.textContent = "Copy this template"; }, 3200);
-    });
-  });
 
   /* Reveal on scroll */
   if ("IntersectionObserver" in window) {
